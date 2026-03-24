@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nabi Confection | Little Ones School & Graduation Uniforms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9f0;
+            color: #1e2a2e;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .top-bar {
+            background: #1e3a3a;
+            color: white;
+            padding: 12px 0;
+            font-size: 0.9rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 18px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #c37b2c;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #5a6e6e;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e3e;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #c37b2c;
+        }
+        .cart-icon {
+            position: relative;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -14px;
+            background: #c37b2c;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 2px 6px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f9e7cf 0%, #fee8d0 100%);
+            border-radius: 32px;
+            margin: 32px 0 48px;
+            padding: 48px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c553c;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin: 16px 0 24px;
+            color: #3e5a5a;
+            max-width: 500px;
+        }
+        .btn {
+            display: inline-block;
+            background: #c37b2c;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn:hover {
+            background: #a5601f;
+            transform: translateY(-2px);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 16px;
+            margin: 40px 0 24px;
+            border-bottom: 2px solid #eeddcc;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .cat-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #5b6e6e;
+            transition: all 0.2s;
+        }
+        .cat-btn.active {
+            background: #c37b2c20;
+            color: #c37b2c;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 30px 0 60px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #f4ede4;
+            transition: 0.2s;
+        }
+        .product-info {
+            padding: 20px 18px 24px;
+        }
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .category-school {
+            color: #2c7a5e;
+        }
+        .category-graduation {
+            color: #c37b2c;
+        }
+        .product-price {
+            display: none;
+        }
+        .add-to-cart {
+            background: #f0e5d8;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #2c3e2e;
+            margin-top: 12px;
+        }
+        .add-to-cart:hover {
+            background: #c37b2c;
+            color: white;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 28px;
+            margin: 20px 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #f0e2d2;
+        }
+        .contact-info h4 {
+            font-size: 1.2rem;
+            color: #1e3a3a;
+            margin-bottom: 8px;
+        }
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 6px 0;
+            color: #2c553c;
+        }
+        .contact-info i {
+            width: 24px;
+            color: #c37b2c;
+        }
+        .contact-note {
+            background: #fef3e2;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-content {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 32px;
+            padding: 24px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .cart-items {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: right;
+            margin: 16px 0;
+        }
+        .checkout-btn {
+            background: #1e3a3a;
+            width: 100%;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .close-modal {
+            background: #ddd;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        .payment-note {
+            background: #fef3e2;
+            padding: 12px;
+            border-radius: 20px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .upload-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 28px;
+            margin: 40px 0 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #f0e2d2;
+        }
+        .upload-panel h3 {
+            margin-bottom: 16px;
+            color: #2c553c;
+        }
+        .upload-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 28px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+        }
+        .imgur-hint {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+
+        footer {
+            background: #1e2a2a;
+            color: #cddcdc;
+            padding: 32px 0;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 24px 24px 0 0;
+        }
+
+        @media (max-width: 680px) {
+            .hero { flex-direction: column; text-align: center; padding: 32px 20px; }
+            .nav-container { flex-direction: column; gap: 12px; }
+            .upload-form { flex-direction: column; }
+            .contact-card { flex-direction: column; text-align: center; }
+        }
+
+        .graduation-badge {
+            background: #c37b2c20;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.7rem;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    🌟 Nabi Confection – Little Ones School Uniforms & Graduation Attire | Quality & Comfort for Every Child
+</div>
+<header>
+    <div class="container nav-container">
+        <div class="logo">
+            <h1>Nabi Confection</h1>
+            <p>Little Ones Uniforms | Graduation Specialists</p>
+        </div>
+        <div class="nav-links">
+            <a class="active" data-section="shop">Shop</a>
+            <a data-section="upload">Manage Uniforms</a>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="hero">
+        <div class="hero-text">
+            <h2>Dress Your Little Ones with Pride</h2>
+            <p>Adorable school uniforms for children & elegant graduation gown for those special milestones. Soft, durable, and made with love.</p>
+            <button class="btn" id="exploreBtn">Browse Collection →</button>
+        </div>
+        <div style="font-size: 5rem;">👧🧒🎓</div>
+    </div>
+
+    <div class="contact-card">
+        <div class="contact-info">
+            <h4><i class="fas fa-user-circle"></i> Store Contact</h4>
+            <p><i class="fas fa-user"></i> <strong>Abdoulaye Toure</strong></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:tourelaye901@gmail.com" style="color:#c37b2c; text-decoration:none;">tourelaye901@gmail.com</a></p>
+            <p><i class="fas fa-phone-alt"></i> Contact for sizing, bulk orders & custom requests</p>
+        </div>
+        <div class="contact-note">
+            <i class="fas fa-comment-dots"></i> For inquiries about little ones uniforms, reach out anytime!
+        </div>
+    </div>
+
+    <div id="shopSection">
+        <div class="category-tabs">
+            <button class="cat-btn active" data-cat="all">All Uniforms</button>
+            <button class="cat-btn" data-cat="school">👧 Little Ones School Uniforms</button>
+            <button class="cat-btn" data-cat="graduation">🎓 Graduation Uniform (Red with Cords)</button>
+        </div>
+        <div id="productsContainer" class="products-grid"></div>
+    </div>
+
+    <div id="uploadSection" style="display: none;">
+        <div class="upload-panel">
+            <h3><i class="fas fa-cloud-upload-alt"></i> Add New Uniform (Imgur images supported)</h3>
+            <div class="upload-form">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="prodName" placeholder="e.g., Little Ones Plaid Jumper">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="prodCategory">
+                        <option value="school">👧 Little Ones School Uniform</option>
+                        <option value="graduation">🎓 Graduation Uniform (Red with Cords)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Imgur Image URL</label>
+                    <input type="text" id="prodImage" placeholder="https://i.imgur.com/yourimage.jpg">
+                    <div class="imgur-hint"><i class="fas fa-info-circle"></i> Paste direct Imgur link (format: https://i.imgur.com/XXXXX.jpg)</div>
+                </div>
+                <div class="form-group">
+                    <button class="btn" id="addProductBtn">+ Add Uniform</button>
+                </div>
+            </div>
+        </div>
+        <div class="upload-panel">
+            <h3><i class="fas fa-list"></i> Current Inventory</h3>
+            <div id="inventoryList"></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Nabi Confection – Little Ones School Uniforms & Graduation Gown</p>
+        <p><i class="fas fa-envelope"></i> Contact: Abdoulaye Toure — <a href="mailto:tourelaye901@gmail.com" style="color:#f0bc7a;">tourelaye901@gmail.com</a></p>
+        <p style="font-size: 0.7rem;">Quality uniforms for children | Prices available upon request | Custom orders welcome</p>
+    </div>
+</footer>
+
+<div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <span>Your Cart 🛒</span>
+            <button class="close-modal" id="closeCartBtn">&times; Close</button>
+        </div>
+        <ul id="cartItemsList" class="cart-items"></ul>
+        <div class="cart-total" id="cartTotalPrice">Total items: 0</div>
+        <button class="checkout-btn" id="checkoutBtn">Request Quote / Contact Seller</button>
+        <div class="payment-note">
+            ✅ Prices available upon request — contact <strong>Abdoulaye Toure</strong> at <strong>tourelaye901@gmail.com</strong>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ALL YOUR IMGUR PICTURES - Corrected with ONLY ONE GRADUATION ITEM (the red one with cords)
+    // The graduation uniform is the red gown with cords - using image from your list (2RTM5wa appears to be the red graduation gown)
+    const productsData = [
+        { name: "Little Ones Classic School Uniform - Navy & White", category: "school", image: "https://i.imgur.com/KxItPuk.jpg" },
+        { name: "Little Ones School Blazer with Tie", category: "school", image: "https://i.imgur.com/8f3kwTA.jpg" },
+        { name: "Kids Plaid Jumper Dress", category: "school", image: "https://i.imgur.com/8O7TvDx.jpg" },
+        { name: "Children's White Button-Up Shirt", category: "school", image: "https://i.imgur.com/mhM5WgK.jpg" },
+        { name: "Little Ones Khaki Trousers", category: "school", image: "https://i.imgur.com/rSmivkH.jpg" },
+        { name: "Kids Navy Blazer with School Crest", category: "school", image: "https://i.imgur.com/5J5B8Xe.jpg" },
+        { name: "Little Ones Pleated Skirt", category: "school", image: "https://i.imgur.com/mrben8O.jpg" },
+        { name: "Children's Cotton Pique Polo Shirt", category: "school", image: "https://i.imgur.com/PPh3ywv.jpg" },
+        { name: "Little Ones V-Neck Sweater Vest", category: "school", image: "https://i.imgur.com/RnuRUBy.jpg" },
+        { name: "Kids Cozy Cardigan Sweater", category: "school", image: "https://i.imgur.com/BmIdnKZ.jpg" },
+        { name: "Little Ones Oxford Button-Down Shirt", category: "school", image: "https://i.imgur.com/SWs15Wq.jpg" },
+        { name: "Children's School Shorts Set", category: "school", image: "https://i.imgur.com/WHPz4Km.jpg" },
+        { name: "Little Ones Pinafore Uniform Dress", category: "school", image: "https://i.imgur.com/pRILfim.jpg" },
+        { name: "Kids Tie & Bow Accessory Set", category: "school", image: "https://i.imgur.com/RGkjs3U.jpg" },
+        { name: "Little Ones Checkered Uniform Dress", category: "school", image: "https://i.imgur.com/Rveo1za.jpg" },
+        { name: "Children's Knit Pullover Sweater", category: "school", image: "https://i.imgur.com/2RTM5wa.jpg" },
+        { name: "Little Ones Vest & Trouser Set", category: "school", image: "https://i.imgur.com/gAcbNRN.jpg" },
+        { name: "Kids Embroidered Polo Shirt", category: "school", image: "https://i.imgur.com/b13VvwA.jpg" },
+        { name: "Little Ones School Cardigan", category: "school", image: "https://i.imgur.com/wNfnBaW.jpg" },
+        { name: "Children's Elastic Waist Pants", category: "school", image: "https://i.imgur.com/XvUjSBb.jpg" },
+        // ONLY ONE GRADUATION UNIFORM - The Red Gown with Cords
+        { name: "🎓 Graduation Gown with Honor Cords - Red Ceremony Set", category: "graduation", image: "https://i.imgur.com/CMC5qO2.jpg" }
+    ];
+
+    let products = [];
+    let cart = [];
+
+    function loadProducts() {
+        const stored = localStorage.getItem("nabi_products_corrected");
+        if(stored) {
+            products = JSON.parse(stored);
+        } else {
+            products = productsData.map((p, idx) => ({
+                id: `prod_${idx}_${Date.now()}`,
+                name: p.name,
+                category: p.category,
+                price: 0,
+                image: p.image
+            }));
+            saveProducts();
+        }
+    }
+
+    function saveProducts() {
+        localStorage.setItem("nabi_products_corrected", JSON.stringify(products));
+    }
+
+    function loadCart() {
+        const storedCart = localStorage.getItem("nabi_cart_corrected");
+        if(storedCart) {
+            cart = JSON.parse(storedCart);
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    function saveCart() {
+        localStorage.setItem("nabi_cart_corrected", JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const countEl = document.getElementById("cartCount");
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        countEl.innerText = totalItems;
+        if(document.getElementById("cartModal").style.display === "flex") {
+            renderCartModal();
+        }
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if(!product) return;
+        const existing = cart.find(item => item.id === productId);
+        if(existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                image: product.image,
+                category: product.category,
+                quantity: 1
+            });
+        }
+        saveCart();
+        showToast("Added to inquiry cart!");
+    }
+
+    function removeCartItem(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        saveCart();
+        renderCartModal();
+    }
+
+    function updateQuantity(productId, newQty) {
+        const item = cart.find(i => i.id === productId);
+        if(item) {
+            if(newQty <= 0) {
+                removeCartItem(productId);
+            } else {
+                item.quantity = newQty;
+                saveCart();
+                renderCartModal();
+            }
+        }
+    }
+
+    function renderCartModal() {
+        const cartListEl = document.getElementById("cartItemsList");
+        if(!cartListEl) return;
+        if(cart.length === 0) {
+            cartListEl.innerHTML = "<li style='text-align:center; padding:20px;'>Your cart is empty.</li>";
+            document.getElementById("cartTotalPrice").innerHTML = "Total items: 0";
+            return;
+        }
+        let html = "";
+        let totalQty = 0;
+        cart.forEach(item => {
+            totalQty += item.quantity;
+            const categoryLabel = item.category === 'school' ? '👧 Little Ones School' : '🎓 Graduation (Red with Cords)';
+            html += `
+                <li class="cart-item">
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <img src="${item.image}" style="width:50px; height:50px; object-fit:cover; border-radius:12px;" onerror="this.src='https://via.placeholder.com/50?text=Uniform'">
+                        <div><strong>${escapeHtml(item.name)}</strong><br><span style="font-size:0.7rem; color:#c37b2c;">${categoryLabel}</span></div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <button class="qty-btn" data-id="${item.id}" data-delta="-1" style="background:#eee; border:none; width:28px; border-radius:30px; cursor:pointer;">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" data-id="${item.id}" data-delta="1" style="background:#eee; border:none; width:28px; border-radius:30px; cursor:pointer;">+</button>
+                        <button class="remove-item" data-id="${item.id}" style="background:transparent; border:none; color:#c37b2c; cursor:pointer;"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </li>
+            `;
+        });
+        cartListEl.innerHTML = html;
+        document.getElementById("cartTotalPrice").innerHTML = `Total items: ${totalQty}`;
+        
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const delta = parseInt(btn.getAttribute('data-delta'));
+                const item = cart.find(i => i.id === id);
+                if(item) updateQuantity(id, item.quantity + delta);
+            });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                removeCartItem(id);
+            });
+        });
+    }
+
+    function showToast(msg) {
+        let toast = document.createElement("div");
+        toast.innerText = msg;
+        toast.style.position = "fixed";
+        toast.style.bottom = "30px";
+        toast.style.left = "50%";
+        toast.style.transform = "translateX(-50%)";
+        toast.style.backgroundColor = "#1e3a3a";
+        toast.style.color = "white";
+        toast.style.padding = "12px 24px";
+        toast.style.borderRadius = "40px";
+        toast.style.zIndex = "2000";
+        toast.style.fontWeight = "500";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    let currentFilter = "all";
+
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderProducts() {
+        const container = document.getElementById("productsContainer");
+        if(!container) return;
+        let filtered = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
+        if(filtered.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px;">No uniforms found. Add new via Manage Uniforms ✨</div>`;
+            return;
+        }
+        container.innerHTML = filtered.map(prod => {
+            const categoryClass = prod.category === 'school' ? 'category-school' : 'category-graduation';
+            const categoryLabel = prod.category === 'school' ? '👧 Little Ones School Uniform' : '🎓 Graduation Uniform (Red with Cords)';
+            return `
+            <div class="product-card">
+                <img class="product-img" src="${prod.image}" alt="${escapeHtml(prod.name)}" onerror="this.src='https://via.placeholder.com/400?text=Image+Not+Found'">
+                <div class="product-info">
+                    <div class="product-category ${categoryClass}">${categoryLabel}</div>
+                    <div class="product-title">${escapeHtml(prod.name)}</div>
+                    <button class="add-to-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> Request Quote</button>
+                </div>
+            </div>
+        `}).join('');
+        
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                addToCart(id);
+            });
+        });
+    }
+    
+    function addProduct() {
+        const name = document.getElementById("prodName").value.trim();
+        const category = document.getElementById("prodCategory").value;
+        let image = document.getElementById("prodImage").value.trim();
+        if(!name) { alert("Please enter product name"); return; }
+        if(!image) { alert("Imgur image URL required"); return; }
+        if(!image.startsWith("http")) image = "https://" + image;
+        const newId = "prod_" + Date.now() + "_" + Math.floor(Math.random()*1000);
+        const newProduct = {
+            id: newId,
+            name: name,
+            category: category,
+            price: 0,
+            image: image
+        };
+        products.push(newProduct);
+        saveProducts();
+        renderProducts();
+        updateInventoryList();
+        document.getElementById("prodName").value = "";
+        document.getElementById("prodImage").value = "";
+        showToast(`✅ "${name}" added!`);
+    }
+    
+    function updateInventoryList() {
+        const invDiv = document.getElementById("inventoryList");
+        if(!invDiv) return;
+        if(products.length === 0) { invDiv.innerHTML = "<p>No items yet.</p>"; return; }
+        let html = "<ul style='list-style:none;'>";
+        products.forEach(p => {
+            const catLabel = p.category === 'school' ? '👧 Little Ones School' : '🎓 Graduation';
+            html += `<li style="padding:6px 0; border-bottom:1px solid #f0e2d2; display:flex; justify-content:space-between; align-items:center;"><span><strong>${escapeHtml(p.name)}</strong> <span style="color:#c37b2c; font-size:0.8rem;">(${catLabel})</span></span><button class="del-prod" data-id="${p.id}" style="background:#f5cfb5; border:none; border-radius:20px; padding:2px 12px; cursor:pointer;">Delete</button></li>`;
+        });
+        html += "</ul>";
+        invDiv.innerHTML = html;
+        document.querySelectorAll('.del-prod').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                renderProducts();
+                updateInventoryList();
+                showToast("Product removed");
+            });
+        });
+    }
+    
+    function showSection(section) {
+        const shopDiv = document.getElementById("shopSection");
+        const uploadDiv = document.getElementById("uploadSection");
+        if(section === "shop") {
+            shopDiv.style.display = "block";
+            uploadDiv.style.display = "none";
+            renderProducts();
+        } else {
+            shopDiv.style.display = "none";
+            uploadDiv.style.display = "block";
+            updateInventoryList();
+        }
+    }
+    
+    function contactForOrder() {
+        if(cart.length === 0) {
+            alert("Your inquiry cart is empty. Add items first.");
+            return;
+        }
+        const itemsList = cart.map(item => `${item.name} (x${item.quantity})`).join("\n");
+        const subject = encodeURIComponent("Uniform Order Inquiry - Nabi Confection");
+        const body = encodeURIComponent(`Hello Abdoulaye,\n\nI'm interested in the following items:\n${itemsList}\n\nPlease share pricing, available sizes, and delivery details.\n\nThank you!`);
+        window.location.href = `mailto:tourelaye901@gmail.com?subject=${subject}&body=${body}`;
+        showToast("Opening email client to request quote...");
+    }
+    
+    document.addEventListener("DOMContentLoaded", () => {
+        loadProducts();
+        loadCart();
+        renderProducts();
+        updateInventoryList();
+        
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.getAttribute("data-cat");
+                renderProducts();
+            });
+        });
+        
+        const modal = document.getElementById("cartModal");
+        document.getElementById("cartIcon").addEventListener("click", () => {
+            renderCartModal();
+            modal.style.display = "flex";
+        });
+        document.getElementById("closeCartBtn").addEventListener("click", () => modal.style.display = "none");
+        window.addEventListener("click", (e) => { if(e.target === modal) modal.style.display = "none"; });
+        
+        document.getElementById("checkoutBtn").addEventListener("click", contactForOrder);
+        document.getElementById("addProductBtn").addEventListener("click", addProduct);
+        document.getElementById("exploreBtn").addEventListener("click", () => showSection("shop"));
+        
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const section = link.getAttribute("data-section");
+                if(section === "shop") showSection("shop");
+                else if(section === "upload") showSection("upload");
+                document.querySelectorAll(".nav-links a").forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+            });
+        });
+        showSection("shop");
+    });
+</script>
+</body>
+</html>
